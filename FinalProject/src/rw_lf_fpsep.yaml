@@ -1,0 +1,19 @@
+# N5 stage 1, per-epoch FPS (layer this on rw_lf.yaml). Same model, optimiser and 200 epochs as rw_lf_v1; only the
+# points differ:
+#   - training reads the full stores and takes a different FPS subset of each run every epoch (30 %, 3,973 of
+#     13,244 points), from the bank written by fps_bank.py: 200 FPS subsets per run, each from a different
+#     seeded random start (subset 0 = the fixed rw_lf_v1 subset). rw_fps_epoch.py, enabled through fm.py.
+#   - validation uses subset 0 every epoch, as rw_lf_v1 did; testing and inference use every point.
+#   - the split: one folder per split seed (make_seed_split.py) with its own train statistics;
+#     seeds.sbatch sets platform.datasets.rw_lf to .../RoundedWedge_DM_splits/s<seed>/LF.
+
+platform:
+  datasets:
+    rw_lf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_splits/s42/LF
+    rw_hf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_splits/s42/HF
+
+data:
+  volume_points_sample: 3973      # = the subset size, so the pipeline keeps every FPS point
+
+sdeep:
+  fps_bank: /work/nvme/bhsv/sdeep/RoundedWedge_DM/LF_fps_bank

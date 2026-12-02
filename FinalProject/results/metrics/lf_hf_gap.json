@@ -1,0 +1,18 @@
+{
+ "n": 21,
+ "pressure_nd": {
+  "lf_truth_vs_hf_median": 0.14142685869872976,
+  "lf_model_vs_hf_median": 0.13354330136091178,
+  "bias_median": 0.027875354776235265
+ },
+ "temperature_nd": {
+  "lf_truth_vs_hf_median": 0.12115821335183095,
+  "lf_model_vs_hf_median": 0.08473148841315849,
+  "bias_median": 0.043062821709280774
+ },
+ "velocity_magnitude_nd": {
+  "lf_truth_vs_hf_median": 0.12590402218771862,
+  "lf_model_vs_hf_median": 0.04035492126748696,
+  "bias_median": -0.017116760868294334
+ }
+}

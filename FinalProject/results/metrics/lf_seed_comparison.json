@@ -1,0 +1,126 @@
+[
+ {
+  "name": "rw_lf_v1",
+  "n_test": 100,
+  "suspect_in_test": true,
+  "p": {
+   "median": 0.008492719999999999,
+   "mean": 0.0091089956,
+   "mean_wo_suspect": 0.00865224,
+   "max": 0.0543278,
+   "worst_run": "1376"
+  },
+  "T": {
+   "median": 0.0106613,
+   "mean": 0.0139607368,
+   "mean_wo_suspect": 0.013094127070707071,
+   "max": 0.0997551,
+   "worst_run": "1376"
+  },
+  "V": {
+   "median": 0.00886731,
+   "mean": 0.0104388443,
+   "mean_wo_suspect": 0.009184731616161616,
+   "max": 0.134596,
+   "worst_run": "1376"
+  },
+  "best_val": 3.8e-05,
+  "test_loss": 0.000941,
+  "sampling": "fixed 30 % FPS",
+  "split_seed": 42,
+  "suspect_split": "test"
+ },
+ {
+  "name": "rw_lf_fpsep_s42",
+  "n_test": 100,
+  "suspect_in_test": true,
+  "p": {
+   "median": 0.00705957,
+   "mean": 0.0077469322,
+   "mean_wo_suspect": 0.007274502222222222,
+   "max": 0.0545175,
+   "worst_run": "1376"
+  },
+  "T": {
+   "median": 0.011228849999999999,
+   "mean": 0.014177404,
+   "mean_wo_suspect": 0.01331020606060606,
+   "max": 0.10003,
+   "worst_run": "1376"
+  },
+  "V": {
+   "median": 0.008919495,
+   "mean": 0.0102916474,
+   "mean_wo_suspect": 0.009037411515151516,
+   "max": 0.134461,
+   "worst_run": "1376"
+  },
+  "best_val": 3.9e-05,
+  "test_loss": 0.000105,
+  "sampling": "new FPS 30 % per epoch",
+  "split_seed": 42,
+  "suspect_split": "test"
+ },
+ {
+  "name": "rw_lf_fpsep_s1",
+  "n_test": 107,
+  "suspect_in_test": false,
+  "p": {
+   "median": 0.00761435,
+   "mean": 0.007672923738317757,
+   "mean_wo_suspect": 0.007672923738317757,
+   "max": 0.00902915,
+   "worst_run": "1747"
+  },
+  "T": {
+   "median": 0.0111337,
+   "mean": 0.012773921028037384,
+   "mean_wo_suspect": 0.012773921028037384,
+   "max": 0.0348156,
+   "worst_run": "1635"
+  },
+  "V": {
+   "median": 0.00840548,
+   "mean": 0.00881658214953271,
+   "mean_wo_suspect": 0.00881658214953271,
+   "max": 0.0180089,
+   "worst_run": "0887"
+  },
+  "best_val": 0.000108,
+  "test_loss": 4e-05,
+  "sampling": "new FPS 30 % per epoch",
+  "split_seed": 1,
+  "suspect_split": "val"
+ },
+ {
+  "name": "rw_lf_fpsep_s2",
+  "n_test": 113,
+  "suspect_in_test": false,
+  "p": {
+   "median": 0.00843415,
+   "mean": 0.008563846460176992,
+   "mean_wo_suspect": 0.008563846460176992,
+   "max": 0.00994249,
+   "worst_run": "1542"
+  },
+  "T": {
+   "median": 0.0117258,
+   "mean": 0.012905529646017698,
+   "mean_wo_suspect": 0.012905529646017698,
+   "max": 0.0401299,
+   "worst_run": "1389"
+  },
+  "V": {
+   "median": 0.0100721,
+   "mean": 0.010207803628318584,
+   "mean_wo_suspect": 0.010207803628318584,
+   "max": 0.0195541,
+   "worst_run": "1044"
+  },
+  "best_val": 4.3e-05,
+  "test_loss": 4.4e-05,
+  "sampling": "new FPS 30 % per epoch",
+  "split_seed": 2,
+  "suspect_split": "train"
+ }
+]

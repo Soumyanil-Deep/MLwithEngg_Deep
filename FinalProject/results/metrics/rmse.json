@@ -1,0 +1,222 @@
+{
+ "rw_lf_v1": {
+  "pressure_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.0020784010395668477,
+   "rmse_nd_wo1376": 0.0017636452881794151,
+   "rmse_phys": 1334.9510567466327,
+   "rmse_phys_wo1376": 918.8469784567001,
+   "true_phys_range": [
+    1214.403898849686,
+    1063642.2289647174
+   ],
+   "true_phys_rms": 112158.50225330025,
+   "median_run_rmse_phys": 749.3457889733443,
+   "has1376": true
+  },
+  "temperature_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.010621331395214087,
+   "rmse_nd_wo1376": 0.008679510127195223,
+   "rmse_phys": 13.683742086293353,
+   "rmse_phys_wo1376": 11.415089989872481,
+   "true_phys_range": [
+    216.49612728682754,
+    2103.669267198068
+   ],
+   "true_phys_rms": 821.58928160956,
+   "median_run_rmse_phys": 8.755019418349221,
+   "has1376": true
+  },
+  "velocity_magnitude_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.012019983214454091,
+   "rmse_nd_wo1376": 0.007182570600894422,
+   "rmse_phys": 16.842868848364944,
+   "rmse_phys_wo1376": 9.761662046824997,
+   "true_phys_range": [
+    0.0,
+    1889.7019124589276
+   ],
+   "true_phys_rms": 1075.4727211675397,
+   "median_run_rmse_phys": 8.697318357069179,
+   "has1376": true
+  }
+ },
+ "rw_lf_fpsep_s42": {
+  "pressure_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.001851206638329994,
+   "rmse_nd_wo1376": 0.0014831975292109527,
+   "rmse_phys": 1245.9240366574825,
+   "rmse_phys_wo1376": 778.1409675073659,
+   "true_phys_range": [
+    1214.403898849686,
+    1063642.2289647174
+   ],
+   "true_phys_rms": 112158.50225330025,
+   "median_run_rmse_phys": 616.1308894761942,
+   "has1376": true
+  },
+  "temperature_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.010670756200057094,
+   "rmse_nd_wo1376": 0.008728349337034307,
+   "rmse_phys": 13.844843646573723,
+   "rmse_phys_wo1376": 11.595679768357039,
+   "true_phys_range": [
+    216.49612728682754,
+    2103.669267198068
+   ],
+   "true_phys_rms": 821.58928160956,
+   "median_run_rmse_phys": 8.907341455510995,
+   "has1376": true
+  },
+  "velocity_magnitude_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.011954746024349932,
+   "rmse_nd_wo1376": 0.007085119289441427,
+   "rmse_phys": 16.738309504772197,
+   "rmse_phys_wo1376": 9.598299987602905,
+   "true_phys_range": [
+    0.0,
+    1889.7019124589276
+   ],
+   "true_phys_rms": 1075.4727211675397,
+   "median_run_rmse_phys": 8.654755288260663,
+   "has1376": true
+  }
+ },
+ "rw_lf_mix_s42": {
+  "pressure_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.0014144100862880846,
+   "rmse_nd_wo1376": 0.0008748804984451658,
+   "rmse_phys": 1083.3234275029247,
+   "rmse_phys_wo1376": 477.27551162551794,
+   "true_phys_range": [
+    1214.403898849686,
+    1063642.2289647174
+   ],
+   "true_phys_rms": 112158.50225330025,
+   "median_run_rmse_phys": 368.00782339970647,
+   "has1376": true
+  },
+  "temperature_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.009593460782273706,
+   "rmse_nd_wo1376": 0.007389842445872122,
+   "rmse_phys": 12.477256228816302,
+   "rmse_phys_wo1376": 9.94106080216504,
+   "true_phys_range": [
+    216.49612728682754,
+    2103.669267198068
+   ],
+   "true_phys_rms": 821.58928160956,
+   "median_run_rmse_phys": 6.929929002928219,
+   "has1376": true
+  },
+  "velocity_magnitude_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.010166808334916996,
+   "rmse_nd_wo1376": 0.0031996030395295646,
+   "rmse_phys": 14.377775150791164,
+   "rmse_phys_wo1376": 4.232566576910433,
+   "true_phys_range": [
+    0.0,
+    1889.7019124589276
+   ],
+   "true_phys_rms": 1075.4727211675397,
+   "median_run_rmse_phys": 2.7729865381553567,
+   "has1376": true
+  }
+ },
+ "rw_lf_full_s42": {
+  "pressure_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.0013545422856157065,
+   "rmse_nd_wo1376": 0.000774685281350861,
+   "rmse_phys": 1063.592438262871,
+   "rmse_phys_wo1376": 432.0374097645577,
+   "true_phys_range": [
+    1214.403898849686,
+    1063642.2289647174
+   ],
+   "true_phys_rms": 112158.50225330025,
+   "median_run_rmse_phys": 334.0328684762932,
+   "has1376": true
+  },
+  "temperature_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.009558635125684604,
+   "rmse_nd_wo1376": 0.00735141015986531,
+   "rmse_phys": 12.483462392283108,
+   "rmse_phys_wo1376": 9.957130475005435,
+   "true_phys_range": [
+    216.49612728682754,
+    2103.669267198068
+   ],
+   "true_phys_rms": 821.58928160956,
+   "median_run_rmse_phys": 6.51466673906076,
+   "has1376": true
+  },
+  "velocity_magnitude_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.010114531997017428,
+   "rmse_nd_wo1376": 0.0030607077583654067,
+   "rmse_phys": 14.309260835452697,
+   "rmse_phys_wo1376": 4.041977942301511,
+   "true_phys_range": [
+    0.0,
+    1889.7019124589276
+   ],
+   "true_phys_rms": 1075.4727211675397,
+   "median_run_rmse_phys": 2.456774974605902,
+   "has1376": true
+  }
+ },
+ "rw_lf_mixw_s42": {
+  "pressure_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.0015325880836971546,
+   "rmse_nd_wo1376": 0.0010690728361830138,
+   "rmse_phys": 1127.200796179565,
+   "rmse_phys_wo1376": 587.6892866264129,
+   "true_phys_range": [
+    1214.403898849686,
+    1063642.2289647174
+   ],
+   "true_phys_rms": 112158.50225330025,
+   "median_run_rmse_phys": 473.1523703870556,
+   "has1376": true
+  },
+  "temperature_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.009558030322649349,
+   "rmse_nd_wo1376": 0.007350921542968533,
+   "rmse_phys": 12.438385420804652,
+   "rmse_phys_wo1376": 9.900330592622081,
+   "true_phys_range": [
+    216.49612728682754,
+    2103.669267198068
+   ],
+   "true_phys_rms": 821.58928160956,
+   "median_run_rmse_phys": 7.095357124645633,
+   "has1376": true
+  },
+  "velocity_magnitude_nd": {
+   "n_runs": 100,
+   "rmse_nd": 0.01012547567944192,
+   "rmse_nd_wo1376": 0.003126421215708346,
+   "rmse_phys": 14.328496551522532,
+   "rmse_phys_wo1376": 4.155075698579635,
+   "true_phys_range": [
+    0.0,
+    1889.7019124589276
+   ],
+   "true_phys_rms": 1075.4727211675397,
+   "median_run_rmse_phys": 2.674416918687293,
+   "has1376": true
+  }
+ }
+}

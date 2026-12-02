@@ -1,0 +1,16 @@
+# CHT stage 2 (layer on cht_xlf.yaml): fine-tune cht_xlf_s42/best on the LF runs, all weights trainable.
+#   - 178 LF training / 38 validation runs; the 38 LF test runs are in no stage's training or validation
+#   - XLF normalisation (the pre-trained network's), 60 % sampling: 2,069 FPS + 2,069 volume-weight of 6,896 cells
+dataset:
+  name: cht_lf
+paths:
+  data_stats_path: /work/nvme/bhsv/sdeep/CHT_DM/XLF/data_stats.pt
+data:
+  volume_points_sample: 4138
+training:
+  epochs: 200
+  lr: 3.0e-5
+  lr_min: 1.0e-6
+sdeep:
+  init_weights: /work/nvme/bhsv/sdeep/Runs/Domino/cht_xlf_s42/best
+  fps_bank: /work/nvme/bhsv/sdeep/CHT_DM/LF_fps_bank

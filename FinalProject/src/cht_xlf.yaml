@@ -1,0 +1,75 @@
+# CHT solid temperature, stage 1: DoMINO (386,172 parameters) on the XLF runs, 30 % FPS + 30 % volume-weight points
+# per step (as the RoundedWedge 1.31M model). Layered on `CLI.py train domino -d RoundedWedge -p Delta` (every
+# dataset-specific key is set here); command-line key=value overrides still win.
+# Stores: plugins/prep_cht.py (cht_multifidelity.py: only the solid volume VTU of each run; cell centroids carry
+# temperature; LF-first split shared with LF). FPS bank: fps_bank.py on CHT_DM/XLF.
+#   - per step: a different 30 % FPS subset of each run every epoch (265 of 884 cells) + 30 % more drawn from the
+#     rest with probability ~ cell_volume ** 0.5 (265) = 530 points (60 %)
+#   - validation, test and inference on every cell of every run (sdeep.full_eval)
+
+dataset:
+  name: cht_xlf
+platform:
+  datasets:
+    cht_xlf: /work/nvme/bhsv/sdeep/CHT_DM/XLF
+    cht_lf: /work/nvme/bhsv/sdeep/CHT_DM/LF
+  runs:
+    domino: /work/nvme/bhsv/sdeep/Runs/Domino
+
+variables:
+  surface: []
+  volume: [temperature]                 # solid temperature (K); normalised by the training statistics
+  global_vars: [kxx, kyy, kzz, a, beta, log10_h_side, log10_h_back]   # k = a T^beta diag(kxx, kyy, kzz); contacts to 300 K
+
+data:
+  # The solid block (x 0 .. 38.1 mm, y 0 .. 6.0 mm, z 0 .. 22.5 mm) + 0.5 mm; both boxes the same (volume only).
+  bbox_min: [-0.0005, -0.0005, -0.0005]
+  bbox_max: [0.0386, 0.0065, 0.0230]
+  vol_bbox_min: [-0.0005, -0.0005, -0.0005]
+  vol_bbox_max: [0.0386, 0.0065, 0.0230]
+  reference_scale: [0.0110, 0.0017, 0.0065]   # rough std of the solid surface vertices (GeoTransolver only)
+  grid_resolution: [64, 16, 40]   # 0.61 x 0.44 x 0.59 mm cells; 40,960 cells
+  volume_points_sample: 530       # 265 FPS + 265 volume-weight (XLF: 884 cells)
+  volume_weight_power: 0.5
+  geom_points_sample: 3100        # every vertex of the solid's outer surface (cht_solid.stl, from the LF mesh)
+
+training:
+  epochs: 200
+  lr: 1.0e-4
+  lr_min: 1.0e-6
+  auto_points:
+    enabled: false
+
+sdeep:
+  weight_decay: 1.0e-5            # AdamW
+  fps_bank: /work/nvme/bhsv/sdeep/CHT_DM/XLF_fps_bank
+  extra_random_fraction: 0.3
+  full_eval: true
+
+inference:
+  view: {surface: xz, volume: xz}  # thin in y
+
+# The RoundedWedge network narrowed to 386,172 parameters (1 output, 7 global parameters): the geometry is the same
+# in every run, so the geometry U-Net is smallest (base_filters 4: 82,707); the 7-parameter encoder and the
+# basis / aggregation networks keep most of the capacity.
+#   parameter_model 42,912 · geometry U-Net 82,707 · local geometry 62,488 · basis 37,376 · position (fc_p) 54,576
+#   · aggregation 106,113
+model:
+  model_type: volume
+  num_neighbors_volume: 6
+  geometry_rep:
+    geo_conv:
+      base_neurons: 16
+      volume_radii: [0.1, 0.3, 1.0]      # in the [-1, 1] box frame
+      volume_neighbors_in_radius: [8, 16, 32]
+      num_modes: 3
+    geo_processor:
+      base_filters: 4
+  geometry_local:
+    base_layer: 128
+    volume_neighbors_in_radius: [8, 16]
+    volume_radii: [0.1, 0.25]
+  nn_basis_functions: {base_layer: 128}
+  aggregation_model: {base_layer: 128}
+  position_encoder: {base_neurons: 144}
+  parameter_model: {base_layer: 144}

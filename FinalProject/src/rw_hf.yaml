@@ -1,0 +1,20 @@
+# N5 stage 2: fine-tune the LF model on the HF runs, all weights trainable (layer this on rw_lf.yaml).
+# Same architecture, geometry, split and normalisation as stage 1: the field mean/std and global-parameter
+# reference values are the LF ones, so the pre-trained weights see the same inputs.
+
+dataset:
+  name: rw_hf
+
+paths:
+  data_stats_path: /work/nvme/bhsv/sdeep/RoundedWedge_DM/LF/data_stats.pt   # LF normalisation, unchanged
+
+data:
+  volume_points_sample: 26855     # = the HF FPS subset size (30 % of 89,516)
+
+training:
+  epochs: 100
+  lr: 3.0e-5                      # lower start than stage 1: continue training, do not re-learn
+  lr_min: 1.0e-6
+
+sdeep:
+  init_weights: /work/nvme/bhsv/sdeep/Runs/Domino/rw_lf_v1/best   # stage-1 best weights; nothing frozen

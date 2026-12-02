@@ -1,0 +1,22 @@
+# N5 stage 1, every point (layer on rw_lf.yaml): no subsampling anywhere, wider model (~1.31M parameters).
+#   - training, validation, test and inference read all 13,244 points of every run (sdeep.full_train / full_eval);
+#     no FPS bank, no volume-weight sampling: volume_points_sample and volume_weight_power are unused
+#   - model: basis and aggregation networks 128 -> 192 wide (3 nets each); geometry U-Net, local geometry encoder,
+#     position encoder and parameter model unchanged (one fixed wedge, so geometry capacity buys little)
+#     857,704 -> 1,309,460 parameters (counted with physicsnemo's DoMINO, volume branch only)
+#   - same split (seed 42), optimiser (AdamW 1e-5), lr 1e-4 -> 1e-6, 200 epochs, AMP as rw_lf_mix_s42
+platform:
+  datasets:
+    rw_lf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/LF
+
+data:
+  volume_points_sample: 13244     # every point (informational: full_train bypasses the sampler)
+  volume_weight_power: 0.0
+
+model:
+  nn_basis_functions: {base_layer: 192}
+  aggregation_model: {base_layer: 192}
+
+sdeep:
+  full_train: true
+  full_eval: true

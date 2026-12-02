@@ -1,0 +1,8 @@
+# CHT correction model (layer after cht_lf_only.yaml cht_lf_n50.yaml): the same 386,172-parameter network from random
+# weights, trained on dT = T_LF - T_XLF(TPS-interpolated to the LF cells) for the 50 LF training runs
+# (prep_cht_delta.py). Prediction for a new run = its XLF solution + dT. Normalisation from the 50 dT fields.
+platform:
+  datasets:
+    cht_lf: /work/nvme/bhsv/sdeep/CHT_DM/LF_delta_n50
+paths:
+  data_stats_path: /work/nvme/bhsv/sdeep/CHT_DM/LF_delta_n50/data_stats.pt

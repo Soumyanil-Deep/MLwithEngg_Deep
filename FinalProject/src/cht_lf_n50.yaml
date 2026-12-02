@@ -1,0 +1,7 @@
+# Layer after cht_lf_ft.yaml or cht_lf_only.yaml: LF split 50 train / 10 val / 194 test (make_cht_lf_n.py 50 10).
+# 712 epochs x 50 runs = 35,600 steps, the same as 200 epochs x 178.
+platform:
+  datasets:
+    cht_lf: /work/nvme/bhsv/sdeep/CHT_DM/LF_n50
+training:
+  epochs: 712

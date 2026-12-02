@@ -1,0 +1,61 @@
+# N5 stage 1: DoMINO pre-trained on the RoundedWedge LF runs (Emmet's repo, run through fm.py).
+# Layered on `CLI.py train domino -d RoundedWedge -p Delta`; command-line key=value overrides still win.
+# Stores: plugins/prep_rw.py (DomainMesh stores, HF-first split, wedge-body STL, dimensionless fields).
+
+dataset:
+  name: rw_lf
+platform:
+  datasets:
+    # Train / val: fixed 30 % FPS subsets (fps_subset.py); test/ links to the full stores (every point).
+    rw_lf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_fps30/LF
+    rw_hf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_fps30/HF
+  runs:
+    domino: /work/nvme/bhsv/sdeep/Runs/Domino
+
+variables:
+  surface: []
+  volume: [pressure_nd, temperature_nd, velocity_magnitude_nd]
+  global_vars: [T0, P0, M]        # Ts, Ps follow from these isentropically; altitude unused
+
+data:
+  # Whole flow domain (x +-6 mm slab, y +-44.1 mm, z -33.6 .. 23.6 mm) + margin, both boxes.
+  bbox_min: [-0.0066, -0.0485, -0.0365]
+  bbox_max: [0.0066, 0.0485, 0.0265]
+  vol_bbox_min: [-0.0066, -0.0485, -0.0365]
+  vol_bbox_max: [0.0066, 0.0485, 0.0265]
+  grid_resolution: [8, 128, 96]   # thin in x (the slab)
+  volume_points_sample: 3973      # = the FPS subset size (30 % of 13,244): every subset point, every step
+  geom_points_sample: 556         # every wedge-body vertex
+
+training:
+  epochs: 200
+  lr: 1.0e-4
+  lr_min: 1.0e-6
+  auto_points:
+    enabled: false                # fixed 30 % of the points, not the GPU maximum
+
+sdeep:
+  weight_decay: 1.0e-5            # AdamW
+
+inference:
+  view: {surface: yz, volume: yz}
+
+model:
+  model_type: volume
+  num_neighbors_volume: 6         # 6 solution neighbours (was 3); basis / aggregation narrowed to pay for it
+  geometry_rep:
+    geo_conv:
+      base_neurons: 16
+      volume_radii: [0.1, 0.3, 1.0]
+      volume_neighbors_in_radius: [8, 16, 32]
+      num_modes: 3
+    geo_processor:
+      base_filters: 6             # U-Net 8 -> 6: 317,647 -> 180,737 parameters (simple, fixed geometry)
+  geometry_local:
+    base_layer: 128
+    volume_neighbors_in_radius: [8, 16]   # [16, 32] -> [8, 16]: 123,952 -> 62,488 parameters
+    volume_radii: [0.1, 0.25]
+  nn_basis_functions: {base_layer: 128}   # 184 -> 128 (3 nets: 223,008 -> 112,128)
+  aggregation_model: {base_layer: 128}    # 184 -> 128 (3 nets: 625,419 -> 349,059)
+  position_encoder: {base_neurons: 184}
+  parameter_model: {base_layer: 184}

@@ -1,0 +1,5 @@
+# Model width only (layer after rw_lf.yaml): basis and aggregation networks 128 -> 192, 1,309,460 parameters,
+# the same network as rw_lf_full_s42. Used with rw_lf_mix.yaml for rw_lf_mixw_s42 (60 % sampling, wide model).
+model:
+  nn_basis_functions: {base_layer: 192}
+  aggregation_model: {base_layer: 192}

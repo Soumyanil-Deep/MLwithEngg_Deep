@@ -1,0 +1,8 @@
+# CHT LF-only baseline (layer on cht_xlf.yaml): the same network from random weights on the LF runs alone, LF
+# normalisation, 60 % sampling (4,138 of 6,896 cells), 200 epochs at lr 1e-4 -> 1e-6. Measures what XLF pre-training is worth.
+dataset:
+  name: cht_lf
+data:
+  volume_points_sample: 4138
+sdeep:
+  fps_bank: /work/nvme/bhsv/sdeep/CHT_DM/LF_fps_bank

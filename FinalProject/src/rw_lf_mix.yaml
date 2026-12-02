@@ -1,0 +1,22 @@
+# N5 stage 1, FPS + volume-weighted random points (layer this on rw_lf.yaml). Same model, optimiser and 200 epochs
+# as rw_lf_v1 and rw_lf_fpsep_s42, same split (seed 42); the points per training step differ:
+#   - 30 % FPS: a different FPS subset of each run every epoch (seeded random start; fps_bank.py, rw_fps_epoch.py)
+#   - + 30 % more, drawn from the rest of the run's points with probability ~ cell_volume ** 0.5
+#     (data.volume_weight_power, Emmet's weighting since commit c16a744: 0 = uniform over mesh points, which
+#     crowd into the boundary layer and shock; 1 = uniform in space), new every epoch
+#   = 7,946 of 13,244 points (60 %) per step.
+# Validation and test use every point of every run (sdeep.full_eval), and so does inference.
+# Stores re-prepared with the repo at c16a744 (they hold cell_volume): RoundedWedge_DM_v4.
+
+platform:
+  datasets:
+    rw_lf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/LF
+
+data:
+  volume_points_sample: 7946      # 3,973 FPS + 3,973 weighted random: the pipeline keeps all of them
+  volume_weight_power: 0.5
+
+sdeep:
+  fps_bank: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/LF_fps_bank
+  extra_random_fraction: 0.3
+  full_eval: true

@@ -1,0 +1,32 @@
+# HF-only baseline (layer on rw_lf.yaml + rw_lf_wide.yaml): the N5 network trained on the HF runs alone, no LF
+# pre-training, to measure what LF pre-training is worth.
+#   - same architecture as rw_lf_mixw_s42 / rw_hf_mixw_n*: 1,309,460 parameters, random starting weights
+#   - HF split seed 42: 328 train / 70 val / 71 test (the clean 71: never seen by any model, at LF or HF)
+#   - HF normalisation (HF training statistics): no LF information at all
+#   - per training step: 30 % FPS (HF bank of 100 subsets, so each cycles twice in 200 epochs) + 30 % more drawn with
+#     probability ~ cell_volume ** 0.5 (new every epoch) = 53,710 of 89,516 points
+#   - validation, test and inference on every point (sdeep.full_eval)
+#   - 200 epochs, lr 1e-4 -> 1e-6 (the LF stage-1 schedule, as training from scratch), AdamW 1e-5
+dataset:
+  name: rw_hf
+
+platform:
+  datasets:
+    rw_hf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/HF
+
+paths:
+  data_stats_path: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/HF/data_stats.pt
+
+data:
+  volume_points_sample: 53710     # 26,855 FPS + 26,855 volume-weight
+  volume_weight_power: 0.5
+
+training:
+  epochs: 200
+  lr: 1.0e-4
+  lr_min: 1.0e-6
+
+sdeep:
+  fps_bank: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/HF_fps_bank
+  extra_random_fraction: 0.3
+  full_eval: true

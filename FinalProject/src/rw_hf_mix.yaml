@@ -1,0 +1,32 @@
+# N5 stage 2, HF fine-tuning of rw_lf_mix_s42 with the same sampling (layer on rw_lf.yaml). All weights trainable.
+#   - same model, split (seed 42, HF-first) and normalisation as stage 1: the LF v4 field statistics, so the
+#     pre-trained weights see the same inputs
+#   - per training step: 30 % FPS (a different subset of each run every epoch, fps_bank.py -k 100) + 30 % more drawn
+#     from the rest with probability ~ cell_volume ** 0.5 = 53,710 of 89,516 points
+#   - validation, test and inference on every point of every run (sdeep.full_eval)
+#   - 100 epochs, lr 3e-5 -> 1e-6 (continue training, do not re-learn), AdamW 1e-5 as in stage 1
+
+dataset:
+  name: rw_hf
+
+platform:
+  datasets:
+    rw_hf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/HF
+
+paths:
+  data_stats_path: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/LF/data_stats.pt   # LF normalisation, unchanged
+
+data:
+  volume_points_sample: 53710     # 26,855 FPS + 26,855 weighted random: the pipeline keeps all of them
+  volume_weight_power: 0.5
+
+training:
+  epochs: 100
+  lr: 3.0e-5
+  lr_min: 1.0e-6
+
+sdeep:
+  init_weights: /work/nvme/bhsv/sdeep/Runs/Domino/rw_lf_mix_s42/best   # stage-1 best weights; nothing frozen
+  fps_bank: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/HF_fps_bank
+  extra_random_fraction: 0.3
+  full_eval: true

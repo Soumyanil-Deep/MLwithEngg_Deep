@@ -1,0 +1,227 @@
+run:
+  test_only: false
+  checkpoint: null
+  log_every: 50
+  data_starved_warn: 0.1
+  max_skip_fraction: 0.25
+paths:
+  train_data_dir: ${platform.datasets.${dataset.name}}/train
+  val_data_dir: ${platform.datasets.${dataset.name}}/val
+  test_data_dir: ${platform.datasets.${dataset.name}}/test
+  data_stats_path: ${platform.datasets.${dataset.name}}/data_stats.pt
+  ckpt_dir: /work/nvme/bhsv/sdeep/Runs/Domino/rw_lf_full_s42
+  log_dir: /work/nvme/bhsv/sdeep/Runs/Domino/rw_lf_full_s42
+variables:
+  surface: []
+  volume:
+  - pressure_nd
+  - temperature_nd
+  - velocity_magnitude_nd
+  global_vars:
+  - T0
+  - P0
+  - M
+  surface_boundary: null
+data_loading:
+  num_workers: 16
+  prefetch_factor: 4
+  use_streams: false
+  num_streams: 4
+  pin_memory: true
+  shuffle: true
+  drop_last: false
+  batch_size: 1
+training:
+  epochs: 200
+  lr: 0.0001
+  lr_min: 1.0e-06
+  use_amp: true
+  torch_compile: false
+  memory_budget: 1.0
+  keep_checkpoints: 5
+  auto_points:
+    enabled: false
+    vram_target: 0.85
+    tolerance: 0.02
+    max_trials: 10
+    measure: reserved
+    batch: false
+    max_batch: null
+    batch_tolerance: 0.1
+inference:
+  output_dir: ${paths.ckpt_dir}/inference
+  chunk_size: null
+  n_visualize: 4
+  view:
+    surface: yz
+    volume: yz
+  view_negative:
+    surface: false
+    volume: false
+  slice_position: 0.5
+data:
+  bbox_min:
+  - -0.0066
+  - -0.0485
+  - -0.0365
+  bbox_max:
+  - 0.0066
+  - 0.0485
+  - 0.0265
+  vol_bbox_min:
+  - -0.0066
+  - -0.0485
+  - -0.0365
+  vol_bbox_max:
+  - 0.0066
+  - 0.0485
+  - 0.0265
+  reference_scale:
+  - 0.006
+  - 0.02407
+  - 0.01723
+  grid_resolution:
+  - 8
+  - 128
+  - 96
+  surface_points_sample: 32000
+  volume_points_sample: 13244
+  volume_weight_power: 0.0
+  volume_sampling: random
+  volume_oversample: 8
+  geom_points_sample: 556
+  num_surface_neighbors: 6
+  seed: 42
+model:
+  model_type: volume
+  activation: gelu
+  interp_res: ${data.grid_resolution}
+  use_sdf_in_basis_func: true
+  positional_encoding: false
+  surface_neighbors: true
+  num_neighbors_surface: ${data.num_surface_neighbors}
+  num_neighbors_volume: 6
+  use_surface_normals: true
+  use_surface_area: true
+  encode_parameters: true
+  combine_volume_surface: false
+  geometry_encoding_type: both
+  solution_calculation_mode: two-loop
+  geometry_rep:
+    base_filters: 8
+    geo_conv:
+      base_neurons: 16
+      base_neurons_in: 1
+      base_neurons_out: 1
+      surface_hops: 1
+      volume_hops: 1
+      volume_radii:
+      - 0.1
+      - 0.3
+      - 1.0
+      volume_neighbors_in_radius:
+      - 8
+      - 16
+      - 32
+      surface_radii:
+      - 0.01
+      - 0.05
+      - 1.0
+      surface_neighbors_in_radius:
+      - 8
+      - 16
+      - 128
+      activation: gelu
+      fourier_features: false
+      num_modes: 3
+    geo_processor:
+      base_filters: 6
+      activation: gelu
+      processor_type: unet
+      self_attention: false
+      cross_attention: false
+      volume_sdf_scaling_factor:
+      - 0.04
+      surface_sdf_scaling_factor:
+      - 0.01
+      - 0.02
+      - 0.04
+  geometry_local:
+    base_layer: 128
+    volume_neighbors_in_radius:
+    - 8
+    - 16
+    surface_neighbors_in_radius:
+    - 32
+    - 128
+    volume_radii:
+    - 0.1
+    - 0.25
+    surface_radii:
+    - 0.05
+    - 0.25
+  nn_basis_functions:
+    base_layer: 192
+    fourier_features: true
+    num_modes: 5
+    activation: gelu
+  local_point_conv:
+    activation: gelu
+  aggregation_model:
+    base_layer: 192
+    activation: gelu
+  position_encoder:
+    base_neurons: 184
+    activation: gelu
+    fourier_features: true
+    num_modes: 5
+  parameter_model:
+    base_layer: 184
+    fourier_features: false
+    num_modes: 5
+    activation: gelu
+dataset:
+  name: rw_lf
+model_name: domino
+launcher:
+  mode: slurm
+  modules:
+  - reset
+  sif: physicsnemo_26.08.sif
+  bind:
+  - /projects/bhsv/PHYSICS_NEMO
+  - /work/nvme/bhsv
+  monitor: true
+  slurm:
+    account: bhsv-delta-gpu
+    partition: gpuA40x4
+    gpus: 1
+    cpus_per_task: 8
+    mem: 32G
+    time: 04:00:00
+  resources:
+    prep:
+      account: bhsv-delta-cpu
+      partition: cpu
+      gpus: 0
+      cpus_per_task: 16
+      mem: 64G
+    bench:
+      partition: gpuA100x4
+      cpus_per_task: 32
+      time: 00:30:00
+platform:
+  name: Delta
+  datasets:
+    ahmed: /projects/bhsv/PHYSICS_NEMO/Data/Ahmed/DomainMeshData
+    rw_lf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/LF
+    rw_hf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_fps30/HF
+  runs:
+    domino: /work/nvme/bhsv/sdeep/Runs/Domino
+    geotransolver: /projects/bhsv/PHYSICS_NEMO/Checkpoints/GeoTransolver
+    smart: /projects/bhsv/PHYSICS_NEMO/Checkpoints/Smart
+    meshgraphnet: /projects/bhsv/PHYSICS_NEMO/Checkpoints/MeshGraphNet
+sdeep:
+  weight_decay: 1.0e-05
+  full_train: true
+  full_eval: true

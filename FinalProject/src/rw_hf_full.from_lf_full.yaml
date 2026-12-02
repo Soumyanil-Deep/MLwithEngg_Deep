@@ -1,0 +1,24 @@
+# N5 stage 2, HF fine-tuning of rw_lf_full_s42 on every point (layer on rw_lf.yaml + rw_lf_full.yaml).
+#   - training, validation, test and inference on all 89,516 points of every HF run; no FPS, no volume weighting
+#   - same model (1,309,460 parameters), split (seed 42, HF-first) and LF v4 normalisation as stage 1
+#   - all weights trainable; 100 epochs, lr 3e-5 -> 1e-6, AdamW 1e-5 (as rw_hf_mix_s42)
+dataset:
+  name: rw_hf
+
+platform:
+  datasets:
+    rw_hf: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/HF
+
+paths:
+  data_stats_path: /work/nvme/bhsv/sdeep/RoundedWedge_DM_v4/LF/data_stats.pt   # LF normalisation, unchanged
+
+data:
+  volume_points_sample: 89516     # every point (informational)
+
+training:
+  epochs: 100
+  lr: 3.0e-5
+  lr_min: 1.0e-6
+
+sdeep:
+  init_weights: /work/nvme/bhsv/sdeep/Runs/Domino/rw_lf_full_s42/best   # stage-1 best weights; nothing frozen
