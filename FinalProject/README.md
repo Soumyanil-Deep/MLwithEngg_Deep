@@ -25,10 +25,8 @@ download link.
 
 | Case | Physics | Runs | Points per run | Inputs | Output |
 |---|---|---|---|---|---|
-| CHT solid (old) | graphite solid heated by a Mach 4.6 flow | 237 LF, 20 HF | — | 5: k₀, k₁, k₃, q_back, q_side | solid temperature |
-| CHT solid (XLF → LF) | same solid, new mesh pair | 350+ XLF, 254 LF | 884 (XLF) / 6,896 (LF) cells | 7 conductivities / heat losses | solid temperature |
-| Rounded wedge | hypersonic external flow | 710 LF, 469 HF | 13,244 (LF) / 89,516 (HF) | flight condition (T₀, P₀, M, …) | p, T, \|V\| (dimensionless) |
-| Wedge duct (in progress) | hypersonic internal flow | 220 LF, 220 HF | 7,402 (LF) | T₀, P₀, M | p, T, \|V\| |
+| Case 1: CHT solid (XLF → LF) | conjugate heat transfer in a heated solid | 350+ XLF, 254 LF | 884 (XLF) / 6,896 (LF) cells | 7 conductivities / heat losses | solid temperature |
+| Case 2: Rounded wedge | hypersonic external flow | 710 LF, 469 HF | 13,244 (LF) / 89,516 (HF) | flight condition (T₀, P₀, M, …) | p, T, \|V\| (dimensionless) |
 
 Splits are fixed by seed 42 (HF-first for the rounded wedge: HF 70/15/15 and LF twins follow their HF run). The CHT
 XLF → LF study trains on 50 LF runs, validates on 10 and tests on 194; 38 of those were seen by no model at either
@@ -39,7 +37,7 @@ fidelity.
 - **Model.** DoMINO predicts the field at any query point from the geometry (STL + signed distance), multi-scale local
   neighbourhood features and the global input parameters. It is a neural operator: it is evaluated at arbitrary points,
   so LF and HF meshes with different resolution share one network. Sizes: 386,172 parameters (CHT), 1,309,460 (rounded
-  wedge), 1,009,820 (wedge duct).
+  wedge).
 - **Point sampling.** Each training step reads 60 % of a run's points: 30 % from a precomputed farthest-point-sampling
   (FPS) subset (a different one each epoch, `src/fps_bank.py`, `src/rw_fps_epoch.py`) plus 30 % drawn by cell volume
   ("volume-weight sampling"). Validation and testing use every point.
@@ -59,8 +57,6 @@ src/              training, preprocessing and sampling code + experiment configs
   fps_bank.py     precomputed FPS subsets; rw_fps_epoch.py reads a different subset each epoch
   make_*.py       nested HF_n<N> / LF_n50 subsets and split-seed variants
   checks/         evaluation scripts: every number in the report comes from one of these (JSON in results/metrics)
-  old_cht/        earlier pipeline for the old CHT dataset (preprocessing, eval, fine-tune init)
-configs/old_cht/  Hydra configs of the old CHT runs (LF, HF, ΔT correction)
 scripts/slurm/    SLURM launchers used on NCSA Delta (A100/A40), one per experiment; chain*.sh for 1-h interactive pieces
 scripts/empireai/ launchers + package READMEs for the runs done on Empire AI (CHT stage 2, HF-only N=5/10)
 scripts/set_paths.sh  relocate every hard-coded path to your machine
@@ -79,7 +75,6 @@ of two upstream projects, used unchanged:
    [requirements.txt](requirements.txt).
 2. **FluentModeling** (training CLI, datasets, trainers for Fluent data, by E. Whitehead):
    https://github.com/EmmetW5/FluentModeling at commit `5ebc1ba` (16 Nov 2026). `src/fm.py` imports it from its path.
-   The old-CHT runs used an earlier clone of the same repository (Sept 2026) plus the files in `src/old_cht/`.
 
 ## How to run
 
@@ -98,7 +93,7 @@ export BIND=...           # printed by set_paths.sh
 cd scripts/slurm
 ```
 
-**CHT solid, XLF → LF (report/slides Case 1)**
+**Case 1: CHT solid, XLF → LF**
 
 ```bash
 sbatch prep_cht.sbatch                                                    # XLF + LF Zarr stores, LF-first split
@@ -111,7 +106,7 @@ python ../../src/prep_cht_delta.py                                        # ΔT 
 python ../../src/checks/cht_delta_eval.py; python ../../src/checks/cht_surrogate_eval.py   # -> results/metrics
 ```
 
-**Rounded wedge (Case 2)**
+**Case 2: Rounded wedge**
 
 ```bash
 sbatch prep_rw.sbatch && sbatch prep_v4.sbatch                            # LF/HF stores (with cell volume), seed-42 split
@@ -125,12 +120,6 @@ sbatch --export=ALL,MODE=ft cont100.sbatch; sbatch --export=ALL,MODE=only cont10
 python ../../src/checks/hf_size.py                                        # data-efficiency table -> results/metrics
 ```
 
-**Old CHT (237 LF / 20 HF):** `src/old_cht/README_SOLID_DOMINO.md` (LF training with `configs/old_cht/config_domino_solid.yaml`,
-ΔT correction with `config_domino_lfhf_delta*.yaml`), then `src/old_cht/make_ft_init.py` and `config_domino_hf.yaml`
-for fine-tuning; `src/old_cht/EvalDomino.py` scores a checkpoint.
-
-**Wedge duct:** `sbatch prep_wd.sbatch && ./chain_wd_lf.sh` (LF stage, 200 epochs).
-
 **Figures:** `python figures/<script>.py` (each writes to `results/figures/`). `figures/paper_figs.py` and
 `figures/fig_*.py` make the report figures from the JSON in `results/metrics/`.
 
@@ -140,7 +129,7 @@ for fine-tuning; `src/old_cht/EvalDomino.py` scores a checkpoint.
 
 ## Results
 
-**CHT solid, XLF → LF: 194 LF test runs, 50 LF training runs** (RMSE in K; brackets: 38 runs no model saw)
+**Case 1, CHT solid, XLF → LF: 194 LF test runs, 50 LF training runs** (RMSE in K; brackets: 38 runs no model saw)
 
 | Model | Needs a simulation of the new case | Median RMSE | Worst run |
 |---|---|---|---|
@@ -150,7 +139,7 @@ for fine-tuning; `src/old_cht/EvalDomino.py` scores a checkpoint.
 | LF only (random start) | no | 5.37 | 29.3 |
 | XLF simulation alone (interpolated) | yes | 6.19 | 19.5 |
 
-**Rounded wedge: 71 HF test runs**, median / worst-run relative L2 error in % (pressure / temperature / velocity)
+**Case 2, rounded wedge: 71 HF test runs**, median / worst-run relative L2 error in % (pressure / temperature / velocity)
 
 | Model | HF runs | Median | Worst run |
 |---|---|---|---|
@@ -165,9 +154,6 @@ for fine-tuning; `src/old_cht/EvalDomino.py` scores a checkpoint.
 | | 50 | 0.96 / 0.61 / 0.33 | 4.93 / 1.61 / 1.15 |
 | | 100 | 0.99 / 0.60 / 0.31 | 2.32 / 1.17 / 0.94 |
 
-**Old CHT (2 HF test runs, MAE in K):** LF pre-trained + HF fine-tuned 2.08 mean MAE, against 2.79 for the ΔT
-correction, 7.03 for direct HF training and 13.92 for the interpolated LF solution.
-
 ### Key findings
 
 1. **LF pre-training replaces most HF runs.** On the rounded wedge, 10 HF runs on top of an LF model match the median
@@ -178,8 +164,6 @@ correction, 7.03 for direct HF training and 13.92 for the interpolated LF soluti
    fine-tuning), because the cheap solution already carries each case's field shape, including the hard
    low-conductivity case the other models miss. Replacing that simulation by the XLF model's prediction still beats
    fine-tuning (1.78 K) and needs no simulation.
-4. On the old CHT dataset (20 HF runs) fine-tuning beat the ΔT correction (2.08 vs 2.79 K mean MAE), so the better
-   strategy depends on how closely the cheap solution resembles the expensive one.
 
 ## Reproducibility notes
 

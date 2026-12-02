@@ -30,33 +30,7 @@ def grid(rows, title_cols, fname, unit, fmt_err, aspect="equal", cmap="inferno",
         cb = fig.colorbar(h, ax=ax[r, :].tolist(), shrink=.85, pad=.01); cb.set_label(unit)
     fig.savefig(f"{OUT}/{fname}", dpi=180, bbox_inches="tight"); plt.close(fig)
 
-def xzmap_draw(xyz):
-    x, z = xyz[:, 0], np.round(xyz[:, 2] * 1e6); lev = np.unique(z); zi = np.searchsorted(lev, z)
-    nx = 76; xi = np.clip(((x - x.min()) / np.ptp(x) * nx).astype(int), 0, nx - 1)
-    def binned(v):
-        s = np.zeros((len(lev), nx)); n = np.zeros_like(s); np.add.at(s, (zi, xi), v); np.add.at(n, (zi, xi), 1); return s / np.maximum(n, 1)
-    ext = [0, np.ptp(x) * 1e3, 0, np.ptp(xyz[:, 2]) * 1e3]
-    return lambda a, v, lo, hi, cm: a.imshow(binned(v), origin="lower", extent=ext, cmap=cm, vmin=lo, vmax=hi, aspect="auto")
-
-# ---------------- old CHT: 4 held-out HF runs (2 validation + 2 test), LF pre-trained + HF fine-tuned
-FT = "/work/nvme/bhsv/sdeep/Checkpoints/Domino/hf_ft_n1_lr3e-5_i"; ZD = "/work/nvme/bhsv/sdeep/SolidThermal_Delta/ZarrData"
-runs = {}
-for split, sub in (("val", "eval_val"), ("test", "eval_test")):
-    for v in sorted(glob.glob(f"{FT}/{sub}/vtu/delta_*.vtu")):
-        rid = int(os.path.basename(v)[6:10]); m = pv.read(v); xyz = np.asarray(m.points, float)
-        g = zarr.open_group(f"{ZD}/{split}/delta_{rid:04d}.zarr", mode="r"); zc = np.asarray(g["volume_mesh_centers"][:], float)
-        vf = np.asarray(g["volume_fields"][:], float); j = cKDTree(zc).query(xyz)[1]
-        runs[rid] = dict(xyz=xyz, hf=np.asarray(m["temperature_hf_true"], float), pred=np.asarray(m["temperature_hf_pred"], float), lf=vf[j, 1], split=split)
-        assert np.abs(vf[j, 2] - runs[rid]["hf"]).max() < 1e-2
-err = {r: float(np.abs(d["pred"] - d["hf"]).mean()) for r, d in runs.items()}
-print("old CHT MAE", {k: round(v, 2) for k, v in err.items()})
-rows = []
-for lab, rid in pick(err):
-    d = runs[rid]; dr = xzmap_draw(d["xyz"])
-    rows.append(dict(label=f"{lab}\nrun {rid} ({d['split']})", panels=[dict(v=d["hf"], draw=dr), dict(v=d["lf"], draw=dr, err=np.abs(d["lf"] - d["hf"]).mean()), dict(v=d["pred"], draw=dr, err=err[rid])]))
-grid(rows, ["True HF", "LF interpolated onto HF", "Prediction (fine-tuned)"], "qual_cht_old.png", "temperature [K]", lambda e: f"MAE {e:.1f} K", aspect="auto")
-json_out = {"cht_old": {str(k): v for k, v in err.items()}}
-
+json_out = {}
 # ---------------- new CHT: 194 LF test runs, XLF + learned dT
 R = "/work/nvme/bhsv/sdeep/Runs/Domino/cht_lf_delta_n50_s42"; base = np.load("/work/nvme/bhsv/sdeep/CHT_DM/LF_delta_n50/base.npz")
 ev = json.load(open("/projects/bhsv/sdeep/MLwithEngg_Deep/FinalProject/results/metrics/cht_delta_eval.json"))["per_run"]

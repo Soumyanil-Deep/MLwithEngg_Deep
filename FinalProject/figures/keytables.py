@@ -1,7 +1,7 @@
 import json, re
-B = "/projects/bhsv/sdeep/PHYSICS_NEMO_DATA"
-hs = json.load(open(f"{B}/plugins/checks/hf_size.json"))["clean71"]
-pd = json.load(open(f"{B}/reports/paper_figs/paper_data.json"))
+M = "/projects/bhsv/sdeep/MLwithEngg_Deep/FinalProject/results/metrics"
+hs = json.load(open(f"{M}/hf_size.json"))["clean71"]
+pd = json.load(open(f"{M}/paper_data.json"))
 F = ["pressure_nd", "temperature_nd", "velocity_magnitude_nd"]
 ROWS = [("LF only", "0", "lf"), ("LF + HF fine-tuning", "5", "m5"), ("LF + HF fine-tuning", "10", "m10"),
         ("LF + HF fine-tuning", "20", "m20"), ("LF + HF fine-tuning", "50", "m50"), ("LF + HF, continued*", "50", "m50c"), ("LF + HF fine-tuning", "100", "m100"),

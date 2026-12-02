@@ -7,8 +7,8 @@
 #           container physicsnemo_26.08.sif. Default on NCSA Delta: /projects/bhsv/PHYSICS_NEMO
 #   --data  working folder for the Zarr stores, FPS banks and training runs (Runs/Domino/<run>).
 #           Default on Delta: /work/nvme/bhsv/sdeep
-#   --raw   folder holding the raw Fluent exports (VTU + parameter CSVs): CHT_dataset/, VTM_DATA/, Rounded_Wedge/,
-#           wedge_duct/. Default on Delta: /projects/bhsv/sdeep
+#   --raw   folder holding the raw Fluent exports (VTU + parameter CSVs): CHT_dataset/ and Rounded_Wedge/.
+#           Default on Delta: /projects/bhsv/sdeep
 #
 # The repository's own location is detected automatically. Afterwards also export BIND (the folders the container
 # may see, comma-separated), and edit the #SBATCH -A / -p lines of scripts/slurm/*.sbatch for your cluster.
