@@ -20,8 +20,10 @@ LF data replace most of it?** Three ways of reaching an HF prediction are compar
 ## Datasets
 
 All runs were computed with ANSYS Fluent by our group. The raw VTU exports are too large (and not public) for this
-repository; see [data/README.md](data/README.md) for what is included (splits, parameter tables, geometry) and the
-download link.
+repository. They are on RPI Box (access restricted, shared with the course instructor):
+[Case 1, CHT](https://rpi.box.com/s/xm81yf11ah69inxj8peb4b2vq1ovjxn6) and
+[Case 2, rounded wedge](https://rpi.box.com/s/ffyvjxdknpgi571s0oc48mbz6adfrsaa). See [data/README.md](data/README.md)
+for what each holds and what is included here (splits, parameter tables, geometry).
 
 | Case | Physics | Runs | Points per run | Inputs | Output |
 |---|---|---|---|---|---|
@@ -75,6 +77,7 @@ of two upstream projects, used unchanged:
    [requirements.txt](requirements.txt).
 2. **FluentModeling** (training CLI, datasets, trainers for Fluent data, by E. Whitehead):
    https://github.com/EmmetW5/FluentModeling at commit `5ebc1ba` (16 Nov 2026). `src/fm.py` imports it from its path.
+   This is a private repository of our research group; access is shared with the course instructor and TA.
 
 ## How to run
 
@@ -138,6 +141,15 @@ python ../../src/checks/hf_size.py                                        # data
 | XLF pre-trained, LF fine-tuned | no | 2.66 (2.51) | 21.3 |
 | LF only (random start) | no | 5.37 | 29.3 |
 | XLF simulation alone (interpolated) | yes | 6.19 | 19.5 |
+
+Fewer LF training runs, XLF pre-trained and LF fine-tuned (same 35,600 optimiser steps, same 194 test runs):
+
+| LF training runs | 8 | 15 | 20 | 50 |
+|---|---|---|---|---|
+| Median RMSE (K) | 5.46 | 3.71 | 3.24 | 2.66 |
+| Worst run (K) | 25.0 | 26.2 | 24.0 | 21.3 |
+
+With pre-training, 15 LF runs beat 50 LF runs without it (5.37 K); at 8 runs the two are level.
 
 **Case 2, rounded wedge: 71 HF test runs**, median / worst-run relative L2 error in % (pressure / temperature / velocity)
 

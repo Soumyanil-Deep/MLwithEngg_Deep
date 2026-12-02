@@ -3,8 +3,15 @@
 The raw Fluent exports (VTU volume fields per run) and the Zarr stores built from them are several GB and belong to our
 research group, so they are **not** in this repository.
 
-**Download:** [Box / Google Drive link to be added] (raw VTU + parameter CSVs per dataset; the stores can be rebuilt
-with the `prep_*.sbatch` launchers in `scripts/slurm/`).
+**Download (RPI Box, access restricted; shared with the course instructor, others on request from the authors):**
+
+| Dataset | Link | Contents |
+|---|---|---|
+| Case 1: CHT solid (XLF → LF) | https://rpi.box.com/s/xm81yf11ah69inxj8peb4b2vq1ovjxn6 | 500 XLF and 254 LF coupled CHT runs (solid volume VTU per run) and the parameter table |
+| Case 2: Rounded wedge (LF → HF) | https://rpi.box.com/s/ffyvjxdknpgi571s0oc48mbz6adfrsaa | 710 LF and 469 HF VTU files and the flight-condition tables |
+
+The Zarr stores used for training are rebuilt from these files with the `prep_*.sbatch` launchers in `scripts/slurm/`
+(after `scripts/set_paths.sh --raw <download folder>`).
 
 ## What is here
 
