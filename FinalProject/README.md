@@ -2,7 +2,7 @@
 
 **Multi-fidelity neural-operator surrogates for a heated graphite solid and hypersonic flow over a rounded wedge**
 
-Author: **Soumyanil Deep** · Final project, [course number and title] · December 2026
+Author: **Soumyanil Deep** · Final project, MANE-4961: Engineering with Machine Learning · December 2026
 
 ---
 
